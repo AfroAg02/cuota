@@ -1,0 +1,11 @@
+{
+  "appId": "app.cuota.gastos",
+  "appName": "Cuota",
+  "webDir": "dist",
+  "backgroundColor": "#F6F2EA",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover" }
+  }
+}

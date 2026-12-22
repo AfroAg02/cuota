@@ -1,0 +1,9 @@
+{
+  "name": "cuota",
+  "productName": "Cuota",
+  "version": "1.1.0",
+  "description": "Cuota: presupuesto diario, en tu PC",
+  "author": "Cuota",
+  "main": "main.js",
+  "private": true
+}

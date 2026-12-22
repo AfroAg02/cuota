@@ -1,0 +1,45 @@
+{
+  "name": "cuota",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "assets": "node scripts/make-assets.mjs && capacitor-assets generate --android",
+    "sync": "npm run build && cap sync android",
+    "apk": "npm run sync && node scripts/build-apk.mjs",
+    "install:phone": "npm run apk && adb install -r dist-apk/cuota-debug.apk",
+    "desktop:build": "node scripts/build-desktop.mjs",
+    "desktop:dist": "node scripts/build-desktop.mjs && electron-builder --config electron-builder.config.cjs --win",
+    "e2e": "vitest run --config vitest.e2e.config.ts"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^39.1.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.1",
+    "rcedit": "^5.0.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/preferences": "^8.0.1",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "lucide-react": "^1.83.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
